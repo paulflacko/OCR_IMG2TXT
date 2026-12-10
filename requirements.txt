@@ -1,0 +1,15 @@
+# Offline-OCR fuer BMP/PNG/JPEG - Installation einmalig mit Internet,
+# danach laeuft alles ohne Netz (RapidOCR bringt seine Modelle im Paket mit).
+pillow==13.0.0
+numpy==2.5.5
+onnxruntime==1.32.0
+rapidocr==3.10.1
+tkinterdnd2==0.7.0
+winrt-runtime==4.2.1
+winrt-Windows.Foundation==4!10.0.28000.2957
+winrt-Windows.Foundation.Collections==4!10.0.28000.2957
+winrt-Windows.Globalization==4!10.0.28000.2957
+winrt-Windows.Graphics.Imaging==4!10.0.28000.2957
+winrt-Windows.Media.Ocr==4!10.0.28000.2957
+winrt-Windows.Storage==4!10.0.28000.2957
+winrt-Windows.Storage.Streams==4!10.0.28000.2957
