@@ -4,6 +4,7 @@ pillow==13.0.0
 numpy==2.5.5
 onnxruntime==1.32.0
 rapidocr==3.10.1
+python-bidi==0.6.12
 tkinterdnd2==0.7.0
 winrt-runtime==4.2.1
 winrt-Windows.Foundation==4!10.0.28000.2957

@@ -47,3 +47,18 @@ def test_cli_no_images(tmp_path):
     r = subprocess.run([sys.executable, str(HERE / "ocr_app.py"), str(tmp_path)],
                        capture_output=True, timeout=60)
     assert r.returncode == 1
+
+
+def test_cli_text_language_cyrillic():
+    fx = HERE / "tests" / "fixtures" / "sr_cyrl.png"
+    r = subprocess.run([sys.executable, str(HERE / "ocr_app.py"), str(fx), "--engine", "rapid",
+                        "--lang", "cyrillic"], capture_output=True, timeout=180)
+    assert r.returncode == 0
+    assert r.stdout.decode("utf-8").splitlines()[0] == "Добар дан! Како сте?"
+
+
+def test_cli_list_languages():
+    r = subprocess.run([sys.executable, str(HERE / "ocr_app.py"), "--list-languages"],
+                       capture_output=True, timeout=60)
+    out = r.stdout.decode("utf-8")
+    assert r.returncode == 0 and "cyrillic" in out and "de-DE" in out

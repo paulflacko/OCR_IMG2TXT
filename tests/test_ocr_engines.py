@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from PIL import Image, ImageDraw, ImageFont
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import ocr_engines as oe  # noqa: E402
 
 LINES = ["Prüfstand Größe: 12,5 mm", "Überdruck bei 3.4 bar", "Hello World 2026"]
