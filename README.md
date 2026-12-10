@@ -16,11 +16,13 @@ Liest Text aus **BMP-, PNG- und JPEG-Bildern**. Bedienung über ein Fenster oder
 
 Die Desktop-Version mit RapidOCR ist bei Fotos und schwierigen Bildern meist genauer. Die Web-Version ist für unterwegs gedacht.
 
-Der Quellcode liegt in `web/`. Bei jedem Push auf `main`, der `web/`, `locales/` oder `i18n.py` ändert, baut `.github/workflows/pages.yml` die Seite mit `web/build.py` und veröffentlicht sie. Lokal ausprobieren:
+Die Anwendung liegt fertig in `web/`. GitHub Pages veröffentlicht den Zweig `main` direkt (*Settings > Pages > Deploy from a branch: main, / (root)*). Die `index.html` im Hauptordner leitet auf `web/` weiter.
+
+Nach Änderungen an `locales/`, `i18n.py` oder Dateien in `web/` einmal `web/build.py` ausführen und alles mit einchecken. Das Skript aktualisiert `web/locales/`, `web/vendor/` (Tesseract.js mit geprüfter Prüfsumme) und `web/sw.js`. Ob das passiert ist, prüfen `tests/test_web.py` und der Workflow `.github/workflows/web-check.yml`. Lokal ausprobieren:
 
 ```
 .venv\Scripts\python web\build.py
-.venv\Scripts\python -m http.server -d _site 8000
+.venv\Scripts\python -m http.server -d web 8000
 ```
 
 Danach http://localhost:8000 öffnen.

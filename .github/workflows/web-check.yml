@@ -1,0 +1,23 @@
+# GitHub Pages veröffentlicht den Zweig main direkt ("Deploy from a branch", Ordner /).
+# Dieser Workflow prüft nur, dass die eingecheckten Dateien der Web-Version
+# (web/locales, web/vendor, web/sw.js) zu locales/ und den Seitendateien passen.
+name: Web-Version prüfen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Web-Version aktuell?
+        run: python3 web/build.py --check

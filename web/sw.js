@@ -1,7 +1,7 @@
 // Service Worker: macht die Seite nach dem ersten Besuch offline nutzbar.
-// build.py setzt unten die Build-Kennung (Prüfsumme aller Dateien) und die Seitendateien ein.
-const CACHE = "ocr-__BUILD__";
-const SHELL = __FILES__;
+// Die beiden folgenden Zeilen schreibt web/build.py (Build-Kennung und Seitendateien).
+const CACHE = "ocr-1adfa86b1515";
+const SHELL = ["./", "locales/index.json", "app.js", "style.css", "manifest.webmanifest", "icon.svg", "vendor/tesseract.min.js", "vendor/worker.min.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

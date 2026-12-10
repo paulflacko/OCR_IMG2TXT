@@ -1,16 +1,21 @@
-"""Baut die Web-Version für GitHub Pages.
+"""Erzeugt die mitgelieferten Dateien der Web-Version direkt in web/.
 
-    python web/build.py [ziel]        (Standard: _site)
+    python web/build.py           Dateien erzeugen bzw. aktualisieren
+    python web/build.py --check   nur prüfen, ob alles aktuell ist (für Tests und CI)
 
-- kopiert die Seite (index.html, app.js, ...) ins Ziel,
-- schreibt die Oberflächentexte aus locales/ (inkl. Serbisch ćirilica aus i18n.py)
-  nach ziel/locales/, damit Desktop und Web dieselben Übersetzungen nutzen,
-- lädt tesseract.js und tesseract.js-core von npm, prüft die SHA-512-Prüfsumme
-  und legt die benötigten Dateien unter ziel/vendor/ ab (selbst gehostet, damit
-  der Service Worker alles für die Offline-Nutzung zwischenspeichern kann),
-- trägt eine Build-Kennung und die Dateiliste in sw.js ein.
+GitHub Pages veröffentlicht den Zweig main direkt ("Deploy from a branch"), ohne
+Build-Schritt. Deshalb liegen die erzeugten Dateien eingecheckt in web/:
 
-Nur Standardbibliothek, läuft lokal und in GitHub Actions.
+- web/locales/: die Oberflächentexte aus locales/ (inkl. Serbisch ćirilica aus
+  i18n.py), damit Desktop und Web dieselben Übersetzungen nutzen,
+- web/vendor/: tesseract.js und tesseract.js-core von npm, mit geprüfter
+  SHA-512-Prüfsumme (selbst gehostet, damit der Service Worker alles für die
+  Offline-Nutzung zwischenspeichern kann),
+- in web/sw.js: Build-Kennung und Liste der Seitendateien.
+
+Nach Änderungen an locales/, i18n.py oder den Seitendateien dieses Skript
+ausführen und das Ergebnis mit einchecken. tests/test_web.py prüft das.
+Nur Standardbibliothek.
 """
 
 from __future__ import annotations
@@ -19,7 +24,7 @@ import base64
 import hashlib
 import io
 import json
-import shutil
+import re
 import sys
 import tarfile
 import urllib.request
@@ -30,7 +35,7 @@ ROOT = WEB.parent
 sys.path.insert(0, str(ROOT))
 import i18n  # noqa: E402
 
-PAGE_FILES = ["index.html", "app.js", "style.css", "sw.js", "manifest.webmanifest", "icon.svg"]
+PAGE_FILES = ["index.html", "app.js", "style.css", "manifest.webmanifest", "icon.svg"]
 
 # Paket -> (Version, npm-Integrität, {Datei im Paket: Ziel unter vendor/})
 PACKAGES = {
@@ -50,8 +55,12 @@ PACKAGES = {
 CACHE = ROOT / ".cache" / "npm"
 
 
+def _norm(data: bytes) -> bytes:
+    """Zeilenenden vereinheitlichen: Git checkt unter Windows mit CRLF aus."""
+    return data.replace(b"\r\n", b"\n")
+
+
 def fetch_package(name: str, version: str, integrity: str) -> bytes:
-    CACHE.mkdir(parents=True, exist_ok=True)
     cached = CACHE / f"{name}-{version}.tgz"
     if cached.exists():
         data = cached.read_bytes()
@@ -60,58 +69,79 @@ def fetch_package(name: str, version: str, integrity: str) -> bytes:
         with urllib.request.urlopen(url, timeout=120) as r:
             data = r.read()
     algo, expected = integrity.split("-", 1)
-    actual = base64.b64encode(hashlib.new(algo, data).digest()).decode()
-    if actual != expected:
+    if base64.b64encode(hashlib.new(algo, data).digest()).decode() != expected:
         cached.unlink(missing_ok=True)
         raise SystemExit(f"Prüfsumme von {name}@{version} stimmt nicht - Abbruch.")
+    CACHE.mkdir(parents=True, exist_ok=True)
     cached.write_bytes(data)
     return data
 
 
-def write_vendor(out: Path) -> None:
+def vendor_files() -> dict[str, bytes]:
+    out = {}
     for name, (version, integrity, files) in PACKAGES.items():
         with tarfile.open(fileobj=io.BytesIO(fetch_package(name, version, integrity))) as tar:
             for member, target in files.items():
-                dest = out / "vendor" / target
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(tar.extractfile(member).read())
-
-
-def write_locales(out: Path) -> None:
-    d = out / "locales"
-    d.mkdir(parents=True, exist_ok=True)
-    for code, texts in i18n.LOCALES.items():
-        (d / f"{code}.json").write_text(json.dumps(texts, ensure_ascii=False), encoding="utf-8")
-    (d / "index.json").write_text(json.dumps(i18n.UI_LANGUAGES, ensure_ascii=False), encoding="utf-8")
-
-
-def build(out: Path) -> Path:
-    if out.exists():
-        shutil.rmtree(out)
-    out.mkdir(parents=True)
-    for name in PAGE_FILES:
-        shutil.copy2(WEB / name, out / name)
-    write_locales(out)
-    write_vendor(out)
-    (out / ".nojekyll").write_text("", encoding="utf-8")
-
-    files = sorted(p.relative_to(out).as_posix() for p in out.rglob("*")
-                   if p.is_file() and p.name not in ("sw.js", ".nojekyll"))
-    digest = hashlib.sha256()
-    for rel in files:
-        digest.update(rel.encode())
-        digest.update((out / rel).read_bytes())
-    sw = (out / "sw.js").read_text(encoding="utf-8")
-    sw = sw.replace("__BUILD__", digest.hexdigest()[:12])
-    # Sofort zwischenspeichern: nur die Seite selbst. Erkennungskern (je Gerät eine
-    # von drei Varianten, ~4 MB) und Sprachtexte werden beim ersten Gebrauch gespeichert.
-    shell = [f for f in files if f != "index.html" and not f.startswith(("vendor/core/", "locales/"))
-             and "LICENSE" not in f]
-    sw = sw.replace("__FILES__", json.dumps(["./", "locales/index.json"] + shell))
-    (out / "sw.js").write_text(sw, encoding="utf-8")
+                out[f"vendor/{target}"] = tar.extractfile(member).read()
     return out
 
 
+def locale_files() -> dict[str, bytes]:
+    out = {f"locales/{code}.json": json.dumps(texts, ensure_ascii=False).encode()
+           for code, texts in i18n.LOCALES.items()}
+    out["locales/index.json"] = json.dumps(i18n.UI_LANGUAGES, ensure_ascii=False).encode()
+    return out
+
+
+def generate() -> dict[str, bytes]:
+    """Alle erzeugten Dateien (Pfad relativ zu web/ -> Inhalt)."""
+    files = locale_files()
+    files.update(vendor_files())
+
+    # Build-Kennung: Prüfsumme über alle ausgelieferten Dateien außer sw.js
+    served = {name: _norm((WEB / name).read_bytes()) for name in PAGE_FILES}
+    served.update({k: _norm(v) for k, v in files.items()})
+    digest = hashlib.sha256()
+    for rel in sorted(served):
+        digest.update(rel.encode())
+        digest.update(served[rel])
+    # Sofort zwischenspeichern: nur die Seite selbst. Erkennungskern (je Gerät eine
+    # von drei Varianten, ~4 MB) und Sprachtexte werden beim ersten Gebrauch gespeichert.
+    shell = ["./", "locales/index.json"] + [n for n in PAGE_FILES if n != "index.html"] + \
+            ["vendor/tesseract.min.js", "vendor/worker.min.js"]
+    sw = _norm((WEB / "sw.js").read_bytes()).decode("utf-8")
+    sw = re.sub(r'^const CACHE = .*$', f'const CACHE = "ocr-{digest.hexdigest()[:12]}";', sw, count=1, flags=re.M)
+    sw = re.sub(r'^const SHELL = .*$', f'const SHELL = {json.dumps(shell)};', sw, count=1, flags=re.M)
+    files["sw.js"] = sw.encode("utf-8")
+    return files
+
+
+def stale(files: dict[str, bytes]) -> list[str]:
+    bad = [rel for rel, data in files.items()
+           if not (WEB / rel).exists() or _norm((WEB / rel).read_bytes()) != _norm(data)]
+    bad += [p.relative_to(WEB).as_posix() for p in (WEB / "locales").glob("*.json")
+            if p.relative_to(WEB).as_posix() not in files]
+    return sorted(bad)
+
+
+def write(files: dict[str, bytes]) -> None:
+    for p in (WEB / "locales").glob("*.json"):
+        if p.relative_to(WEB).as_posix() not in files:
+            p.unlink()
+    for rel, data in files.items():
+        dest = WEB / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if not dest.exists() or _norm(dest.read_bytes()) != _norm(data):
+            dest.write_bytes(data)
+
+
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_site"
-    print(f"Web-Version gebaut: {build(target.resolve())}")
+    if "--check" in sys.argv:
+        bad = stale(generate())
+        if bad:
+            print("Nicht aktuell - bitte 'python web/build.py' ausführen und einchecken:\n  " + "\n  ".join(bad))
+            sys.exit(1)
+        print("Web-Version ist aktuell.")
+    else:
+        write(generate())
+        print(f"Web-Version aktualisiert: {WEB}")
