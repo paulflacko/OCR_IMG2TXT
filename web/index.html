@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bild-zu-Text (OCR)</title>
+  <meta name="description" content="OCR im Browser: Text aus BMP-, PNG- und JPEG-Bildern erkennen, direkt auf dem Gerät.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1d5c96">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/tesseract.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1><img src="icon.svg" alt="" width="28" height="28"> <span data-i18n="web_title">Bild-zu-Text</span></h1>
+    <label class="ui-lang">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-8.5 9h17M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+      <select id="uiLang" data-i18n-label="menu_ui_lang"></select>
+    </label>
+  </header>
+
+  <main>
+    <p class="intro" data-i18n="web_intro"></p>
+
+    <section class="card input" id="dropZone">
+      <div class="buttons">
+        <button id="btnChoose" class="primary" type="button" data-i18n="web_choose"></button>
+        <button id="btnCamera" type="button" data-i18n="web_camera" hidden></button>
+        <input id="fileInput" type="file" accept="image/bmp,image/png,image/jpeg,.bmp,.png,.jpg,.jpeg" multiple hidden>
+        <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+      </div>
+      <p class="hint drop-hint" data-i18n="web_drop"></p>
+      <div class="langs">
+        <span class="label" data-i18n="text_lang"></span>
+        <span id="langChips" class="chips"></span>
+        <select id="addLang"></select>
+      </div>
+      <p class="hint small" data-i18n="web_first_use"></p>
+    </section>
+
+    <section class="status" aria-live="polite">
+      <span id="status"></span>
+      <progress id="progress" max="1" value="0" hidden></progress>
+    </section>
+
+    <section class="work">
+      <div class="card list-pane">
+        <div class="pane-head">
+          <h2 data-i18n="images"></h2>
+          <div class="buttons">
+            <button id="btnRerun" type="button" data-i18n="rerun"></button>
+            <button id="btnClear" type="button" data-i18n="clear"></button>
+          </div>
+        </div>
+        <ul id="list"></ul>
+        <p id="empty" class="hint" data-i18n="web_empty"></p>
+      </div>
+
+      <div class="card result-pane" id="resultPane">
+        <div class="pane-head">
+          <h2 data-i18n="text_header"></h2>
+          <div class="buttons">
+            <button id="btnCopy" type="button" data-i18n="copy"></button>
+            <button id="btnSave" type="button" data-i18n="save"></button>
+            <button id="btnSaveAll" type="button" data-i18n="save_all"></button>
+          </div>
+        </div>
+        <textarea id="text" dir="auto" spellcheck="false" data-i18n-placeholder="web_select_hint"></textarea>
+        <figure id="previewBox" hidden><img id="preview" alt=""></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="offline" hidden data-i18n="web_offline"></p>
+    <p><a href="https://github.com/paulflacko/OCR_IMG2TXT" data-i18n="web_desktop"></a> ·
+       <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a> (Apache-2.0)</p>
+  </footer>
+</body>
+</html>

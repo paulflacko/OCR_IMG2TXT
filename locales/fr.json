@@ -72,5 +72,21 @@
   "cli_list": "Afficher les langues de texte disponibles",
   "cli_none": "Aucune image BMP/PNG/JPEG trouvée.",
   "cli_failed": "Erreur pour {path} : {error}",
-  "cli_written": "{count} image(s) -> {path}"
+  "cli_written": "{count} image(s) -> {path}",
+  "web_title": "Image en texte (OCR dans le navigateur)",
+  "web_intro": "Reconnaît le texte des images BMP, PNG et JPEG directement sur votre appareil. Les images ne sont pas envoyées.",
+  "web_choose": "Choisir des images",
+  "web_camera": "Prendre une photo",
+  "web_drop": "Ou déposez des images ici ou collez-les avec Ctrl+V.",
+  "web_add_lang": "+ Ajouter une langue",
+  "web_remove_lang": "Retirer {lang}",
+  "web_first_use": "Les données de langue (env. 1–2 Mo par langue) sont téléchargées la première fois puis conservées dans le navigateur.",
+  "web_loading": "Chargement des données de langue : {langs} ...",
+  "web_no_lang": "Choisissez au moins une langue du texte.",
+  "web_done": "Terminé : {count} image(s).",
+  "web_done_errors": "Terminé : {count} image(s), {errors} avec erreur.",
+  "web_select_hint": "Sélectionnez une image pour voir son texte.",
+  "web_empty": "Aucune image pour l'instant.",
+  "web_offline": "Prêt hors ligne : l'application et les langues déjà utilisées fonctionnent désormais sans internet.",
+  "web_desktop": "Version de bureau pour Windows"
 }

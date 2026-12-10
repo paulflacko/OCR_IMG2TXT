@@ -72,5 +72,21 @@
   "cli_list": "列出可用的文字语言",
   "cli_none": "未找到 BMP/PNG/JPEG 图片。",
   "cli_failed": "{path} 出错：{error}",
-  "cli_written": "{count} 张图片 -> {path}"
+  "cli_written": "{count} 张图片 -> {path}",
+  "web_title": "图片转文字（浏览器内 OCR）",
+  "web_intro": "直接在你的设备上识别 BMP、PNG 和 JPEG 图片中的文字。图片不会被上传。",
+  "web_choose": "选择图片",
+  "web_camera": "拍照",
+  "web_drop": "也可以把图片拖到这里，或用 Ctrl+V 粘贴。",
+  "web_add_lang": "+ 添加语言",
+  "web_remove_lang": "移除 {lang}",
+  "web_first_use": "语言数据（每种语言约 1–2 MB）首次使用时下载，之后保存在浏览器中。",
+  "web_loading": "正在加载语言数据：{langs} ……",
+  "web_no_lang": "请至少选择一种文字语言。",
+  "web_done": "完成：{count} 张图片。",
+  "web_done_errors": "完成：{count} 张图片，{errors} 张出错。",
+  "web_select_hint": "选择一张图片以查看文字。",
+  "web_empty": "还没有图片。",
+  "web_offline": "可离线使用：应用和已使用过的语言现在无需联网也能运行。",
+  "web_desktop": "Windows 桌面版"
 }

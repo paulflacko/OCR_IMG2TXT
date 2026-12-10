@@ -72,5 +72,21 @@
   "cli_list": "Prikaži dostupne jezike teksta",
   "cli_none": "Nisu pronađene BMP/PNG/JPEG slike.",
   "cli_failed": "Greška kod {path}: {error}",
-  "cli_written": "Slika: {count} -> {path}"
+  "cli_written": "Slika: {count} -> {path}",
+  "web_title": "Slika u tekst (OCR u pregledaču)",
+  "web_intro": "Prepoznaje tekst na BMP, PNG i JPEG slikama direktno na vašem uređaju. Slike se nigde ne otpremaju.",
+  "web_choose": "Izaberi slike",
+  "web_camera": "Snimi fotografiju",
+  "web_drop": "Ili prevucite slike ovde ili ih nalepite pomoću Ctrl+V.",
+  "web_add_lang": "+ Dodaj jezik",
+  "web_remove_lang": "Ukloni {lang}",
+  "web_first_use": "Jezički podaci (oko 1–2 MB po jeziku) preuzimaju se prvi put, a zatim se čuvaju u pregledaču.",
+  "web_loading": "Učitavanje jezičkih podataka: {langs} ...",
+  "web_no_lang": "Izaberite bar jedan jezik teksta.",
+  "web_done": "Gotovo, slika: {count}.",
+  "web_done_errors": "Gotovo, slika: {count}, sa greškom: {errors}.",
+  "web_select_hint": "Izaberite sliku da vidite tekst.",
+  "web_empty": "Još nema slika.",
+  "web_offline": "Spremno za rad bez interneta: aplikacija i već korišćeni jezici sada rade i oflajn.",
+  "web_desktop": "Verzija za Windows računar"
 }

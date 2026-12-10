@@ -72,5 +72,21 @@
   "cli_list": "Kullanılabilir metin dillerini göster",
   "cli_none": "BMP/PNG/JPEG görüntüsü bulunamadı.",
   "cli_failed": "{path} için hata: {error}",
-  "cli_written": "{count} görüntü -> {path}"
+  "cli_written": "{count} görüntü -> {path}",
+  "web_title": "Görüntüden metne (tarayıcıda OCR)",
+  "web_intro": "BMP, PNG ve JPEG görüntülerdeki metni doğrudan cihazınızda tanır. Görüntüler hiçbir yere yüklenmez.",
+  "web_choose": "Görüntü seç",
+  "web_camera": "Fotoğraf çek",
+  "web_drop": "Ya da görüntüleri buraya sürükleyin veya Ctrl+V ile yapıştırın.",
+  "web_add_lang": "+ Dil ekle",
+  "web_remove_lang": "{lang} kaldır",
+  "web_first_use": "Dil verileri (dil başına yaklaşık 1–2 MB) ilk seferde indirilir ve sonra tarayıcıda saklanır.",
+  "web_loading": "Dil verileri yükleniyor: {langs} ...",
+  "web_no_lang": "En az bir metin dili seçin.",
+  "web_done": "Tamamlandı: {count} görüntü.",
+  "web_done_errors": "Tamamlandı: {count} görüntü, {errors} hatalı.",
+  "web_select_hint": "Metnini görmek için bir görüntü seçin.",
+  "web_empty": "Henüz görüntü yok.",
+  "web_offline": "Çevrimdışı hazır: uygulama ve kullanılan diller artık internetsiz de çalışır.",
+  "web_desktop": "Windows masaüstü sürümü"
 }

@@ -72,5 +72,21 @@
   "cli_list": "Verfügbare Textsprachen anzeigen",
   "cli_none": "Keine BMP/PNG/JPEG-Bilder gefunden.",
   "cli_failed": "Fehler bei {path}: {error}",
-  "cli_written": "{count} Bild(er) -> {path}"
+  "cli_written": "{count} Bild(er) -> {path}",
+  "web_title": "Bild-zu-Text (OCR im Browser)",
+  "web_intro": "Erkennt Text in BMP-, PNG- und JPEG-Bildern direkt auf deinem Gerät. Die Bilder werden nicht hochgeladen.",
+  "web_choose": "Bilder wählen",
+  "web_camera": "Foto aufnehmen",
+  "web_drop": "Oder Bilder hierher ziehen oder mit Strg+V einfügen.",
+  "web_add_lang": "+ Sprache hinzufügen",
+  "web_remove_lang": "{lang} entfernen",
+  "web_first_use": "Die Sprachdaten (ca. 1–2 MB pro Sprache) werden beim ersten Mal geladen und danach im Browser gespeichert.",
+  "web_loading": "Lade Sprachdaten: {langs} ...",
+  "web_no_lang": "Bitte mindestens eine Textsprache wählen.",
+  "web_done": "Fertig: {count} Bild(er).",
+  "web_done_errors": "Fertig: {count} Bild(er), {errors} mit Fehler.",
+  "web_select_hint": "Bild auswählen, um den Text zu sehen.",
+  "web_empty": "Noch keine Bilder.",
+  "web_offline": "Offline bereit: Die App und die schon benutzten Sprachen funktionieren jetzt auch ohne Internet.",
+  "web_desktop": "Desktop-Version für Windows"
 }

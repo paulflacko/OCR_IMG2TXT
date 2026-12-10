@@ -2,7 +2,28 @@
 
 Liest Text aus **BMP-, PNG- und JPEG-Bildern**. Bedienung über ein Fenster oder die Kommandozeile. Die Erkennung läuft komplett auf dem Rechner, ohne Internet.
 
-*English: Offline OCR for BMP/PNG/JPEG images with a Windows GUI and a command line. Interface in 13 languages, recognition in Latin, Cyrillic, Greek, Arabic, Chinese, Japanese, Korean, Devanagari, Thai, Tamil and Telugu script. Run `setup_ocr.cmd` once, then `OCR.cmd`.*
+*English: Offline OCR for BMP/PNG/JPEG images with a Windows GUI and a command line. Interface in 13 languages, recognition in Latin, Cyrillic, Greek, Arabic, Chinese, Japanese, Korean, Devanagari, Thai, Tamil and Telugu script. Run `setup_ocr.cmd` once, then `OCR.cmd`. A browser version for phones and other computers runs at **https://paulflacko.github.io/OCR_IMG2TXT/**.*
+
+## Web-Version für unterwegs
+
+**https://paulflacko.github.io/OCR_IMG2TXT/** läuft im Browser auf Handy, Tablet und jedem Computer, ganz ohne Installation.
+
+- Die Erkennung läuft mit [Tesseract.js](https://github.com/naptha/tesseract.js) **auf dem Gerät**. Die Bilder werden nicht hochgeladen.
+- Bilder wählen, auf dem Handy direkt **fotografieren**, ins Fenster ziehen oder mit Strg+V einfügen.
+- Über 50 Textsprachen, auch mehrere gleichzeitig (z. B. Deutsch + Englisch, Serbisch latinica + ćirilica). Die Sprachdaten (ca. 1–2 MB pro Sprache) werden beim ersten Gebrauch geladen und im Browser gespeichert.
+- Nach dem ersten Gebrauch funktioniert die Seite auch **offline**. Auf dem Handy über *Zum Startbildschirm hinzufügen* wie eine App nutzbar.
+- Dieselben 13 Oberflächensprachen wie die Desktop-Version (Texte aus `locales/`).
+
+Die Desktop-Version mit RapidOCR ist bei Fotos und schwierigen Bildern meist genauer. Die Web-Version ist für unterwegs gedacht.
+
+Der Quellcode liegt in `web/`. Bei jedem Push auf `main`, der `web/`, `locales/` oder `i18n.py` ändert, baut `.github/workflows/pages.yml` die Seite mit `web/build.py` und veröffentlicht sie. Lokal ausprobieren:
+
+```
+.venv\Scripts\python web\build.py
+.venv\Scripts\python -m http.server -d _site 8000
+```
+
+Danach http://localhost:8000 öffnen.
 
 ## Einrichten (einmalig, braucht Internet)
 

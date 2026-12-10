@@ -38,7 +38,7 @@ _SINGLE = dict(zip(
 # Nicht transliterieren: Platzhalter, Dateinamen, Fachbegriffe, Tastenkürzel
 _PROTECT = re.compile(
     r"\{[^}]*\}|setup_ocr\.cmd|tkinterdnd2|Windows|RapidOCR|OCR|UTF-8|BMP|PNG|JPEG|"
-    r"Ctrl\+O|sr-Latn-RS|rapid|windows|\.txt"
+    r"Ctrl\+[OV]|sr-Latn-RS|rapid|windows|\.txt"
 )
 
 

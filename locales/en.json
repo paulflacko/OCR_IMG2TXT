@@ -72,5 +72,21 @@
   "cli_list": "List the available text languages",
   "cli_none": "No BMP/PNG/JPEG images found.",
   "cli_failed": "Error in {path}: {error}",
-  "cli_written": "{count} image(s) -> {path}"
+  "cli_written": "{count} image(s) -> {path}",
+  "web_title": "Image to Text (OCR in the browser)",
+  "web_intro": "Recognizes text in BMP, PNG and JPEG images directly on your device. Your images are not uploaded.",
+  "web_choose": "Choose images",
+  "web_camera": "Take photo",
+  "web_drop": "Or drop images here or paste them with Ctrl+V.",
+  "web_add_lang": "+ Add language",
+  "web_remove_lang": "Remove {lang}",
+  "web_first_use": "The language data (about 1–2 MB per language) is downloaded the first time and then kept in the browser.",
+  "web_loading": "Loading language data: {langs} ...",
+  "web_no_lang": "Choose at least one text language.",
+  "web_done": "Done: {count} image(s).",
+  "web_done_errors": "Done: {count} image(s), {errors} with errors.",
+  "web_select_hint": "Select an image to see its text.",
+  "web_empty": "No images yet.",
+  "web_offline": "Ready offline: the app and the languages you have used now also work without internet.",
+  "web_desktop": "Desktop version for Windows"
 }
