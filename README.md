@@ -16,7 +16,7 @@ Liest Text aus **BMP-, PNG- und JPEG-Bildern**. Bedienung über ein Fenster oder
 
 Die Desktop-Version mit RapidOCR ist bei Fotos und schwierigen Bildern meist genauer. Die Web-Version ist für unterwegs gedacht.
 
-Die Anwendung liegt fertig in `web/`. GitHub Pages veröffentlicht den Zweig `main` direkt (*Settings > Pages > Deploy from a branch: main, / (root)*). Die `index.html` im Hauptordner leitet auf `web/` weiter.
+Die Anwendung liegt fertig in `web/`. Unter *Settings > Pages > Source* funktionieren beide Einstellungen: Bei **GitHub Actions** veröffentlicht `.github/workflows/web-check.yml` die Seite bei jedem Push. Bei **Deploy from a branch** (`main`, `/ (root)`) veröffentlicht GitHub den Zweig direkt. Die `index.html` im Hauptordner leitet auf `web/` weiter.
 
 Nach Änderungen an `locales/`, `i18n.py` oder Dateien in `web/` einmal `web/build.py` ausführen und alles mit einchecken. Das Skript aktualisiert `web/locales/`, `web/vendor/` (Tesseract.js mit geprüfter Prüfsumme) und `web/sw.js`. Ob das passiert ist, prüfen `tests/test_web.py` und der Workflow `.github/workflows/web-check.yml`. Lokal ausprobieren:
 
